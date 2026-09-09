@@ -2,6 +2,8 @@
 
 **KubeX** is a deployment-aware observability platform that correlates CI/CD events from GitHub Actions and ArgoCD with Kubernetes runtime health, autonomously scores every release, computes DORA metrics, and exposes everything through an MCP server for natural-language incident investigation.
 
+![KubeX architecture](https://github.com/user-attachments/assets/8121a0e9-8b8a-406a-a67a-a3117cd6415c)
+
 ---
 
 ## Quick Navigation
