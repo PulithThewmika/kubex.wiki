@@ -2,10 +2,6 @@
 
 ![KubeX architecture](https://github.com/user-attachments/assets/8121a0e9-8b8a-406a-a67a-a3117cd6415c)
 
-## High-Level System Diagram
-
-```
-
 ## Two Runtime Zones + Managed Database
 
 ### 1. Kind Cluster (`kubex` namespace)
