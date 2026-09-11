@@ -6,46 +6,9 @@ The detection agent is an autonomous batch processor that scores deployments, fi
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    Detection Agent                               │
-│                                                                  │
-│  APScheduler (AsyncIOScheduler)                                  │
-│                                                                  │
-│  ┌─────────────────────────────────────────────────────────┐    │
-│  │  Main Loop (every 60s)                                   │    │
-│  │                                                          │    │
-│  │  1. Find unassessed deployments                          │    │
-│  │     (status=deployed, observation window elapsed,        │    │
-│  │      no health_assessments row)                          │    │
-│  │                                                          │    │
-│  │  2. For each deployment:                                 │    │
-│  │     a. Query Prometheus (or health check)                │    │
-│  │     b. Compute health score                              │    │
-│  │     c. Insert health_assessments row                     │    │
-│  │     d. Update deployment status → assessed               │    │
-│  │     e. If degraded/failed → fire alert                   │    │
-│  │     f. Notify via Slack (agent → ingest → Slack)         │    │
-│  │                                                          │    │
-│  │  3. Reconcile active alerts                              │    │
-│  │     (resolve alerts whose service recovered)             │    │
-│  └─────────────────────────────────────────────────────────┘    │
-│                                                                  │
-│  ┌─────────────────┐  ┌─────────────────┐  ┌────────────────┐  │
-│  │ Blast Radius    │  │ Health Checks   │  │ Cluster Relay  │  │
-│  │ Discovery       │  │ (HTTP pings)    │  │ (PromQL poll)  │  │
-│  │ (K8s API,       │  │ (configurable   │  │ (remote        │  │
-│  │  every 5min)    │  │  interval)      │  │  clusters)     │  │
-│  └─────────────────┘  └─────────────────┘  └────────────────┘  │
-└─────────────────────────────────────────────────────────────────┘
-         │                    │                      │
-         ▼                    ▼                      ▼
-    ┌──────────┐      ┌──────────┐          ┌──────────────┐
-    │ K8s API  │      │ Service  │          │ Ingest       │
-    │ (RBAC)   │      │ endpoints│          │ /internal/   │
-    └──────────┘      └──────────┘          │  notify      │
-                                            └──────────────┘
-```
+<p align="center">
+  <img alt="Detection Agent Architecture" src="https://github.com/user-attachments/assets/7ab6feca-f0d6-4a7a-85be-781f8059688f" />
+</p>
 
 ## Components
 
