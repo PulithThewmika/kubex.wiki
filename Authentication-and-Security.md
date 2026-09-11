@@ -2,27 +2,9 @@
 
 ## Authentication Layers
 
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                        Authentication Matrix                            │
-│                                                                         │
-│  ┌─────────────────┐  ┌─────────────────┐  ┌──────────────────────┐   │
-│  │  Human Users     │  │  Webhooks       │  │  Service-to-Service  │   │
-│  │                  │  │                  │  │                      │   │
-│  │  GitHub OAuth    │  │  GitHub: HMAC    │  │  Ingest→MCP:         │   │
-│  │  → session JWT   │  │   (X-Hub-Sig)   │  │   MCP_INTERNAL_TOKEN │   │
-│  │  (httpOnly       │  │                  │  │   + X-Org-Id         │   │
-│  │   cookie)        │  │  ArgoCD: bearer  │  │                      │   │
-│  │                  │  │   ARGOCD_WEBHOOK │  │  Agent→Ingest:       │   │
-│  │  Org API Keys    │  │   _TOKEN         │  │   MCP_INTERNAL_TOKEN │   │
-│  │  (bcrypt-hashed) │  │                  │  │   (notify endpoint)  │   │
-│  │                  │  │  Alertmanager:   │  │                      │   │
-│  │  External MCP    │  │   ALERTMANAGER_  │  │  Cluster Agent:      │   │
-│  │  (API key →      │  │   WEBHOOK_TOKEN  │  │   per-cluster bcrypt │   │
-│  │   internal token) │  │                  │  │   bearer token       │   │
-│  └─────────────────┘  └─────────────────┘  └──────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img alt="Authentication Layers" src="https://github.com/user-attachments/assets/8284f180-a5c9-4e7b-aada-a432631a92f8" />
+</p>
 
 ## GitHub OAuth Flow
 
