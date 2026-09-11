@@ -22,38 +22,9 @@ The **pre-deploy safety score** is a rule-based risk prediction computed when a 
 
 ## Flow Diagram
 
-```
-  workflow_run "requested" event arrives
-              │
-              ▼
-  ┌───────────────────────────────┐
-  │ Resolve service + org_id      │
-  └───────────┬───────────────────┘
-              │
-  ┌───────────▼───────────────────┐
-  │ Gather factors (parallel):    │
-  │                               │
-  │  ┌─ query CFR 30d (SQL) ──────┤──→ +25 if CFR > 15%
-  │  │                            │
-  │  ├─ query files_changed ──────┤──→ +20 if > 30 files
-  │  │  (GitHub API)              │
-  │  │                            │
-  │  ├─ check day/time ───────────┤──→ +15 Fri/weekend
-  │  │                            │    +10 off-hours
-  │  │                            │
-  │  ├─ query cluster CPU/mem ────┤──→ +15 if over threshold
-  │  │  (PromQL)                  │
-  │  │                            │
-  │  └─ query last verdict ───────┤──→ +15 if degraded/failed
-  │     (SQL)                     │
-  └───────────┬───────────────────┘
-              │
-              ▼
-  ┌───────────────────────────────┐
-  │ score = sum of matched points │
-  │ Store in safety_scores table  │
-  └───────────────────────────────┘
-```
+<p align="center">
+  <img alt="Flow Diagram" src="https://github.com/user-attachments/assets/f4aefc1a-0a07-4ece-a97e-a3db3a7498d1" />
+</p>
 
 ## Data Sources
 
