@@ -15,29 +15,9 @@ KubeX computes all four DORA (DevOps Research and Assessment) metrics from deplo
 
 **Critical design decision**: DORA logic lives entirely in SQL functions (V017), not Python.
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    SQL Functions (V017)                          │
-│                                                                  │
-│  dora_deploy_frequency(p_org_id UUID)                           │
-│  dora_lead_time(p_org_id UUID)                                  │
-│  dora_change_failure_rate(p_org_id UUID)                        │
-│  dora_mttr(p_org_id UUID)                                       │
-│                                                                  │
-│  p_org_id = real UUID → scoped to that org                      │
-│  p_org_id = NULL      → platform-wide (operator view)           │
-└─────────────────────┬───────────────────────────────────────────┘
-                      │
-        ┌─────────────┼─────────────┬─────────────────┐
-        ▼             ▼             ▼                  ▼
-  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────────────┐
-  │ REST API │  │ MCP      │  │ Agent    │  │ Grafana          │
-  │          │  │ Server   │  │          │  │ customer/:        │
-  │ function │  │ function │  │ function │  │  dora_*('$org')  │
-  │ call     │  │ call     │  │ call     │  │ operator/:        │
-  │ w/ org_id│  │ w/ org_id│  │ w/ org_id│  │  dora_* views    │
-  └──────────┘  └──────────┘  └──────────┘  └──────────────────┘
-```
+<p align="center">
+  <img alt="Architecture: SQL Functions, Not Python" src="https://github.com/user-attachments/assets/3c71bcd6-a84b-49b7-8cae-fe1de77fb687" />
+</p>
 
 ### Why SQL, Not Python?
 - **Single source of truth** — no duplicated logic across services
