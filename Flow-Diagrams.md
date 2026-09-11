@@ -8,62 +8,9 @@
 
 ## Webhook Processing Flow
 
-```
-  Incoming HTTP request
-         │
-         ▼
-  ┌──────────────────┐
-  │ Authentication    │
-  │ HMAC / Bearer     │
-  │ verification      │
-  └────────┬─────────┘
-           │ 401 on failure
-           ▼
-  ┌──────────────────┐
-  │ Store raw event   │
-  │ in pipeline_events│
-  │ (with org_id)     │
-  └────────┬─────────┘
-           │
-           ▼
-  ┌──────────────────┐
-  │ resolve_org_id()  │
-  │ repo → existing   │
-  │ service's org, or │
-  │ default org       │
-  └────────┬─────────┘
-           │
-           ▼
-  ┌──────────────────┐
-  │ resolve_service() │
-  │ repo/argocd_app → │
-  │ existing service   │
-  │ or auto-register  │
-  └────────┬─────────┘
-           │
-           ▼
-  ┌──────────────────┐
-  │ Correlation       │
-  │ commit_sha match  │
-  │ → image_tag match │
-  │ → orphan create   │
-  └────────┬─────────┘
-           │
-           ▼
-  ┌──────────────────┐
-  │ Upsert deployment │
-  │ ON CONFLICT       │
-  │ DO UPDATE         │
-  │ (idempotent)      │
-  └────────┬─────────┘
-           │
-           ▼
-  ┌──────────────────┐
-  │ Safety score      │
-  │ (if workflow_run  │
-  │  "requested")     │
-  └──────────────────┘
-```
+<p align="center">
+  <img alt="Webhook Processing Flow" src="https://github.com/user-attachments/assets/7886c4ec-50db-4ead-8aa5-751cc1893c90" />
+</p>
 
 ## Health Scoring Flow
 
