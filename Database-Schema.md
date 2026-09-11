@@ -21,7 +21,7 @@ PostgreSQL 16, hosted on Supabase. Versioned SQL migrations (`V001`–`V033`).
 | V001 | Base schema: services, pipeline_events, deployments, health_assessments, alerts, safety_scores, service_dependencies, grafana_ro role |
 | V002 | Upsert constraints (partial unique indexes for webhook idempotency) |
 | V003 | DORA views (initial) |
-| V005 | `prom_components` JSONB on services (per-component Prometheus labels) |
+| V005 | `prom_components` TEXT[] on services (per-component Prometheus labels) |
 | V006 | Seed sample app service row |
 | V007 | DORA views include `assessed` status |
 | V008 | DORA views row-level detail |
@@ -47,8 +47,8 @@ PostgreSQL 16, hosted on Supabase. Versioned SQL migrations (`V001`–`V033`).
 | V028 | `organizations.onboarding_completed` flag |
 | V029 | Slack notifications: `slack_workspaces` + `notification_channels` |
 | V030 | One active Slack workspace per org constraint |
-| V031 | `cluster_queries` range fields (range_start, range_end, range_step) |
-| V032 | `clusters.prometheus_base_url` |
+| V031 | `cluster_queries.kind` + `params` JSONB (instant vs range query support) |
+| V032 | `clusters.prometheus_namespace` + `clusters.prometheus_service` |
 | V033 | `cluster_queries.kind` column (promql vs logql) |
 
 ## Key Constraints
