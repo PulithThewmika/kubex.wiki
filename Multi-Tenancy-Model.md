@@ -4,38 +4,9 @@ KubeX is a multi-tenant SaaS platform (EPIC-019/020/021). Every data row carries
 
 ## Tenant Isolation Architecture
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│                        Tenant Boundary                               │
-│                                                                      │
-│  ┌─────────────┐    ┌──────────────┐    ┌─────────────────────┐     │
-│  │   GitHub     │    │   GitHub     │    │   Slack             │     │
-│  │   OAuth      │    │   App        │    │   OAuth             │     │
-│  │   Login      │    │   Install    │    │   Connect           │     │
-│  └──────┬──────┘    └──────┬───────┘    └──────────┬──────────┘     │
-│         │                  │                        │               │
-│         ▼                  ▼                        ▼               │
-│  ┌─────────────────────────────────────────────────────────────┐    │
-│  │                    Organization (org_id)                     │    │
-│  │                                                              │    │
-│  │  users ←── org_memberships ──→ org                          │    │
-│  │                                  │                           │    │
-│  │           ┌──────────────────────┼──────────────────┐       │    │
-│  │           │                      │                  │       │    │
-│  │           ▼                      ▼                  ▼       │    │
-│  │    ┌──────────┐          ┌──────────┐       ┌──────────┐   │    │
-│  │    │ services │          │ clusters │       │ api_keys │   │    │
-│  │    │(org_id)  │          │(org_id)  │       │(org_id)  │   │    │
-│  │    └────┬─────┘          └──────────┘       └──────────┘   │    │
-│  │         │                                                   │    │
-│  │    ┌────┼────────────────┐                                  │    │
-│  │    │    │                │                                  │    │
-│  │    ▼    ▼                ▼                                  │    │
-│  │ deployments  alerts  pipeline_events                        │    │
-│  │ (org_id)     (org_id) (org_id)                             │    │
-│  └─────────────────────────────────────────────────────────────┘    │
-└──────────────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img alt="Tenant Isolation Architecture" src="https://github.com/user-attachments/assets/ffb0abcd-785c-4fbb-b597-c8cf59a76a58" />
+</p>
 
 ## org_id Rules (Decision 9)
 
