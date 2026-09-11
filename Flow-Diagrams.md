@@ -14,64 +14,9 @@
 
 ## Health Scoring Flow
 
-```
-  Agent main loop (60s)
-         │
-         ▼
-  ┌──────────────────────────────────────────┐
-  │ SELECT deployments                        │
-  │ WHERE status = 'deployed'                 │
-  │   AND finished_at + obs_window <= now()   │
-  │   AND NOT EXISTS (health_assessments)     │
-  └────────┬─────────────────────────────────┘
-           │
-           ▼ for each deployment
-  ┌──────────────────┐       ┌──────────────────┐
-  │ Has Prometheus?  │──no──▶│ Has health check?│
-  └────────┬─────────┘       └────────┬─────────┘
-           │ yes                      │ yes    │ no
-           ▼                          ▼        ▼
-  ┌──────────────────┐  ┌──────────────┐  ┌─────────────┐
-  │ PromQL queries:  │  │ HTTP pings   │  │ score=NULL  │
-  │ error_rate       │  │ response_time│  │ verdict=    │
-  │ latency_p99      │  │ error_rate   │  │  unknown    │
-  │ restarts         │  │              │  └──────┬──────┘
-  │ request_volume   │  │ Weights:     │         │
-  │                  │  │ resp_time=60 │         │
-  │ Weights:         │  │ err_rate=40  │         │
-  │ err_rate=45      │  └──────┬───────┘         │
-  │ lat_p99=30       │         │                  │
-  │ restarts=25      │         │                  │
-  └────────┬─────────┘         │                  │
-           │                   │                  │
-           └───────┬───────────┘                  │
-                   ▼                              │
-  ┌──────────────────────────────┐                │
-  │ score = 100 - Σ(w × penalty) │                │
-  │ verdict = healthy/degraded/   │                │
-  │           failed              │                │
-  └────────┬─────────────────────┘                │
-           │                                      │
-           ├──────────────────────────────────────┘
-           ▼
-  ┌──────────────────┐
-  │ INSERT INTO       │
-  │ health_assessments│
-  └────────┬─────────┘
-           │
-           ▼
-  ┌──────────────────┐
-  │ UPDATE deployment │
-  │ status = assessed │
-  └────────┬─────────┘
-           │
-           ▼ if degraded or failed
-  ┌──────────────────┐     ┌──────────────────┐
-  │ Fire alert to    │────▶│ Notify via Slack  │
-  │ Alertmanager     │     │ (agent → ingest   │
-  └──────────────────┘     │  → Slack API)     │
-                           └──────────────────┘
-```
+<p align="center">
+  <img alt="Health Scoring Flow" src="https://github.com/user-attachments/assets/cd25fb96-68c5-4d01-acb1-f331835f511b" />
+</p>
 
 ## PromQL Relay Flow (Remote Clusters)
 
