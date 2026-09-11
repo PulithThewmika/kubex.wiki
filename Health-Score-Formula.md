@@ -50,50 +50,9 @@ Rounded to integer.
 
 ## Scoring Diagram
 
-```
-                        BASELINE_WINDOW (30m)    OBSERVATION_WINDOW (15m)
-                    ◄──────────────────────────►◄────────────────────────►
-    ────────────────┼───────────────────────────┼────────────────────────┼──► time
-                    │                           │                        │
-               baseline_start            deploy_time              observation_end
-                    │                           │                        │
-                    │   PromQL: error_rate,      │   PromQL: same        │
-                    │   latency_p99, restarts    │   queries, post       │
-                    │   → base values            │   window              │
-                    │                           │   → post values        │
-                    │                           │                        │
-                    └───── Penalty Computation ──┘                        │
-                              │                                           │
-                              ▼                                           │
-                    ┌──────────────────┐                                  │
-                    │ error_penalty =   │                                  │
-                    │ clamp((post_err - │                                  │
-                    │  base_err)/0.05)  │                                  │
-                    ├──────────────────┤                                  │
-                    │ lat_penalty =     │                                  │
-                    │ clamp((post_lat/  │                                  │
-                    │  base_lat-1.2)    │                                  │
-                    │  / 1.8)           │                                  │
-                    ├──────────────────┤                                  │
-                    │ restart_penalty = │                                  │
-                    │ clamp((post_rst - │                                  │
-                    │  base_rst)/3.0)   │                                  │
-                    └────────┬─────────┘                                  │
-                             │                                            │
-                    ┌────────▼─────────┐                                  │
-                    │ score = 100 -    │                                  │
-                    │  45×err_pen -    │                                  │
-                    │  30×lat_pen -    │                                  │
-                    │  25×rst_pen      │                                  │
-                    └────────┬─────────┘                                  │
-                             │                                            │
-                    ┌────────▼──────────────┐                             │
-                    │ verdict:              │                              │
-                    │  ≥80 → healthy        │                              │
-                    │  50-79 → degraded     │                              │
-                    │  <50 → failed         │                              │
-                    └───────────────────────┘                              │
-```
+<p align="center">
+  <img alt="Scoring Diagram" src="https://github.com/user-attachments/assets/560bafe8-6671-450b-a54e-2c3724cda412" />
+</p>
 
 ## Guard Rails
 
