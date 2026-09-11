@@ -20,48 +20,9 @@
 
 ## PromQL Relay Flow (Remote Clusters)
 
-```
-  Grafana / MCP Server / Health Scorer
-         │
-         │  PromQL query
-         ▼
-  ┌──────────────────┐
-  │ Ingest /api/prom │
-  │ resolve org's    │
-  │ cluster          │
-  └────────┬─────────┘
-           │
-           ▼
-  ┌──────────────────┐
-  │ INSERT INTO       │
-  │ cluster_queries   │
-  │ status='pending'  │
-  └────────┬─────────┘
-           │
-           │ blocked wait (up to PROM_RELAY_TIMEOUT_SECONDS)
-           │
-  ┌────────┴──────────────────────────────┐
-  │                                        │
-  │  Remote Cluster Agent                  │
-  │  (polling every QUERY_POLL_INTERVAL_S) │
-  │                                        │
-  │  GET /api/clusters/:id/queries         │
-  │  → receives pending query              │
-  │                                        │
-  │  executes PromQL against local Prom    │
-  │                                        │
-  │  POST /api/clusters/:id/results        │
-  │  → writes result JSONB                 │
-  │  → status='completed'                  │
-  └────────┬──────────────────────────────┘
-           │
-           ▼
-  ┌──────────────────┐
-  │ Ingest unblocks  │
-  │ returns Prometheus│
-  │ response envelope │
-  └──────────────────┘
-```
+<p align="center">
+  <img alt="PromQL Relay Flow (Remote Clusters)" src="https://github.com/user-attachments/assets/e441b126-a8af-4ecd-b388-fc5c9fbc7144" />
+</p>
 
 ## GitHub OAuth + Session Flow
 
