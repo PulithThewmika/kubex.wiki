@@ -26,45 +26,6 @@
 
 ## GitHub OAuth + Session Flow
 
-```
-  Browser              Ingest              GitHub API
-    │                    │                     │
-    │ GET /auth/github   │                     │
-    │───────────────────▶│                     │
-    │                    │ state JWT =         │
-    │                    │ sign({nonce, redir}) │
-    │                    │ set oauth_nonce      │
-    │                    │ cookie = nonce       │
-    │ 302 to GitHub      │                     │
-    │◀───────────────────│                     │
-    │                    │                     │
-    │ User approves      │                     │
-    │────────────────────┼────────────────────▶│
-    │                    │                     │
-    │ 302 to callback    │                     │
-    │ ?code&state        │                     │
-    │───────────────────▶│                     │
-    │                    │ verify state JWT     │
-    │                    │ verify cookie nonce  │
-    │                    │ = state nonce        │
-    │                    │                     │
-    │                    │ POST /access_token   │
-    │                    │────────────────────▶│
-    │                    │◀────────────────────│
-    │                    │                     │
-    │                    │ GET /user            │
-    │                    │────────────────────▶│
-    │                    │◀────────────────────│
-    │                    │                     │
-    │                    │ GET /user/orgs       │
-    │                    │────────────────────▶│
-    │                    │◀────────────────────│
-    │                    │                     │
-    │                    │ upsert user/org/     │
-    │                    │ membership           │
-    │                    │                     │
-    │ set session cookie │                     │
-    │ (httpOnly JWT)     │                     │
-    │ 302 to SHELL_URL   │                     │
-    │◀───────────────────│                     │
-```
+<p align="center">
+  <img alt="GitHub OAuth + Session Flow" src="https://github.com/user-attachments/assets/f2dd7ea8-6f5b-4fb8-98df-c64595e98951" />
+</p>
