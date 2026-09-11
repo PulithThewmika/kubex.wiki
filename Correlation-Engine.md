@@ -90,31 +90,9 @@ if len(org_ids) > 1:
 
 ## Deployment Lifecycle States
 
-```
-                    ┌─────────┐
-                    │ pending │
-                    └────┬────┘
-                         │ workflow_run "in_progress"
-                    ┌────▼────┐
-                    │building │──────────┐
-                    └────┬────┘          │ workflow_run "failure"
-                         │               │
-                    ┌────▼────┐     ┌────▼────────┐
-                    │  built  │     │ build_failed │
-                    └────┬────┘     └──────────────┘
-                         │ ArgoCD sync started
-                    ┌────▼────┐
-                    │ syncing │──────────┐
-                    └────┬────┘          │ ArgoCD sync failed
-                         │               │
-                    ┌────▼────┐     ┌────▼───────┐
-                    │deployed │     │ sync_failed│
-                    └────┬────┘     └────────────┘
-                         │ agent health scoring
-                    ┌────▼────┐
-                    │assessed │
-                    └─────────┘
-```
+<p align="center">
+  <img alt="Deployment Lifecycle States" src="https://github.com/user-attachments/assets/6b7e3656-0aac-4064-afbb-95d67a3ec810" />
+</p>
 
 ## Logging
 
