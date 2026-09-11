@@ -10,46 +10,9 @@
 
 **Source**: `services/ingest/app/routers/auth.py`
 
-```
-  Browser                    Ingest                     GitHub
-    │                          │                           │
-    │  GET /auth/github        │                           │
-    │─────────────────────────▶│                           │
-    │                          │  Generate state JWT       │
-    │                          │  (nonce + redirect)       │
-    │                          │  Set oauth_nonce cookie   │
-    │  302 → GitHub authorize  │  (SameSite=Lax)          │
-    │◀─────────────────────────│                           │
-    │                          │                           │
-    │  User authorizes         │                           │
-    │──────────────────────────┼──────────────────────────▶│
-    │                          │                           │
-    │  302 → /auth/callback    │                           │
-    │  ?code=...&state=...     │                           │
-    │─────────────────────────▶│                           │
-    │                          │  Verify state JWT         │
-    │                          │  Compare nonce with       │
-    │                          │   oauth_nonce cookie      │
-    │                          │   (stops login CSRF)      │
-    │                          │                           │
-    │                          │  Exchange code for token  │
-    │                          │──────────────────────────▶│
-    │                          │◀──────────────────────────│
-    │                          │                           │
-    │                          │  Fetch profile + orgs     │
-    │                          │──────────────────────────▶│
-    │                          │◀──────────────────────────│
-    │                          │                           │
-    │                          │  Upsert user/org/         │
-    │                          │   membership in DB        │
-    │                          │                           │
-    │  Set session JWT cookie  │                           │
-    │  (httpOnly, SameSite=Lax)│                           │
-    │◀─────────────────────────│                           │
-    │                          │                           │
-    │  302 → SHELL_URL         │                           │
-    │◀─────────────────────────│                           │
-```
+<p align="center">
+  <img alt="GitHub OAuth Flow" src="https://github.com/user-attachments/assets/82219c5f-09f7-46c7-bd3c-fab29bdfbd0d" />
+</p>
 
 ### Login CSRF Protection
 
