@@ -19,37 +19,9 @@ This SHA mismatch was the **#1 identified architectural blocker**.
 
 ## Correlation Strategy
 
-```
-                    ┌──────────────────────────┐
-                    │   Incoming Webhook Event  │
-                    └────────────┬─────────────┘
-                                 │
-                    ┌────────────▼─────────────┐
-                    │  resolve_org_id()         │
-                    │  (repo → org or default)  │
-                    └────────────┬─────────────┘
-                                 │
-                    ┌────────────▼─────────────┐
-                    │  resolve_service()        │
-                    │  (repo/argocd_app → svc)  │
-                    │  auto-registers if unknown│
-                    └────────────┬─────────────┘
-                                 │
-              ┌──────────────────┼──────────────────┐
-              │                  │                   │
-     ┌────────▼───────┐  ┌──────▼───────┐  ┌───────▼──────┐
-     │ Try commit_sha │  │ Try image_tag│  │ Create orphan│
-     │ (primary)      │  │ (fallback)   │  │ (last resort)│
-     └────────┬───────┘  └──────┬───────┘  └───────┬──────┘
-              │                  │                   │
-              └──────────────────┼───────────────────┘
-                                 │
-                    ┌────────────▼─────────────┐
-                    │  CorrelationResult        │
-                    │  {deployment, service_id, │
-                    │   method, is_new}         │
-                    └──────────────────────────┘
-```
+<p align="center">
+  <img alt="Correlation Strategy" src="https://github.com/user-attachments/assets/2732238f-9c87-4823-b8c2-4d4db220eded" />
+</p>
 
 ### Step 1: Primary — `commit_sha` Match
 ```
