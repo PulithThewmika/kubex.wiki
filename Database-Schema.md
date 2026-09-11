@@ -5,13 +5,7 @@ PostgreSQL 16, hosted on Supabase. Versioned SQL migrations (`V001`–`V033`).
 ## Entity Relationship Diagram
 
 <p align="center">
-  <img width="1268" height="899" alt="Database diagram 1" src="https://github.com/user-attachments/assets/7cd54022-dba2-4921-ac19-94cb5390ac45" />
-</p>
-<p align="center">
-  <img width="1268" height="916" alt="Database diagram 2" src="https://github.com/user-attachments/assets/20113f03-089c-402c-896c-d0bd8802aacf" />
-</p>
-<p align="center">
-  <img width="1267" height="512" alt="Database diagram 3" src="https://github.com/user-attachments/assets/e6dfaf64-522e-4ae8-94ab-cdc1e9bba580" />
+  <img alt="Database ERD" src="https://github.com/user-attachments/assets/92322dca-5b6b-4f2a-a4a4-78747ee31c84" />
 </p>
 
 ## Migration History
