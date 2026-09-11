@@ -50,17 +50,9 @@ All return **401** on mismatch.
 
 ## Internal Service Communication
 
-```
-  Agent ──MCP_INTERNAL_TOKEN──▶ Ingest /internal/notify
-                                (Slack delivery)
-
-  Ingest ──MCP_INTERNAL_TOKEN──▶ MCP Server
-           + X-Org-Id header     (NL investigation)
-
-  External ──org API key──▶ Ingest /mcp (connector)
-  MCP client               ──swaps for──▶ MCP_INTERNAL_TOKEN + X-Org-Id
-                                           ──forwards to──▶ MCP Server
-```
+<p align="center">
+  <img alt="Internal Service Communication" src="https://github.com/user-attachments/assets/5f8e5927-62c2-4d2c-8855-be1ef069a2e1" />
+</p>
 
 The `MCP_INTERNAL_TOKEN` is what makes `X-Org-Id` trustworthy — without it, any container on the compose network could forge an org id.
 
