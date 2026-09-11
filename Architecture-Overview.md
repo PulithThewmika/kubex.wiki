@@ -1,6 +1,6 @@
 # Architecture Overview
 
-![KubeX architecture](https://github.com/user-attachments/assets/8121a0e9-8b8a-406a-a67a-a3117cd6415c)
+![KubeX system architecture](https://github.com/user-attachments/assets/7b56dc0a-0e85-46d0-980e-69b3aa0bd372)
 
 ## Two Runtime Zones + Managed Database
 
