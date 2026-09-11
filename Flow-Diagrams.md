@@ -2,86 +2,9 @@
 
 ## End-to-End: Code Push to Alert
 
-```
-Developer                GitHub              ArgoCD             KubeX
-   │                       │                   │                  │
-   │  git push             │                   │                  │
-   │──────────────────────▶│                   │                  │
-   │                       │                   │                  │
-   │              CI starts│                   │                  │
-   │              (Actions)│                   │                  │
-   │                       │                   │                  │
-   │                       │  workflow_run      │                  │
-   │                       │  "in_progress"     │                  │
-   │                       │──────────────────────────────────────▶│
-   │                       │                   │                  │
-   │                       │                   │     Correlation  │
-   │                       │                   │     Engine:      │
-   │                       │                   │     create/update│
-   │                       │                   │     deployment   │
-   │                       │                   │     status=      │
-   │                       │                   │     building     │
-   │                       │                   │                  │
-   │              CI done  │                   │                  │
-   │              (image   │                   │                  │
-   │               pushed) │  workflow_run      │                  │
-   │                       │  "completed"       │                  │
-   │                       │──────────────────────────────────────▶│
-   │                       │                   │                  │
-   │                       │                   │     status=built │
-   │                       │                   │     image_tag=   │
-   │                       │                   │     sha[:7]      │
-   │                       │                   │                  │
-   │              Tag bump │                   │                  │
-   │              commit   │                   │                  │
-   │                       │  ArgoCD detects   │                  │
-   │                       │  manifest change  │                  │
-   │                       │──────────────────▶│                  │
-   │                       │                   │                  │
-   │                       │                   │  sync started    │
-   │                       │                   │  notification    │
-   │                       │                   │─────────────────▶│
-   │                       │                   │                  │
-   │                       │                   │     Correlate    │
-   │                       │                   │     via image_tag│
-   │                       │                   │     (SHA ≠ bump  │
-   │                       │                   │      commit)     │
-   │                       │                   │     status=      │
-   │                       │                   │     syncing      │
-   │                       │                   │                  │
-   │                       │                   │  sync complete   │
-   │                       │                   │─────────────────▶│
-   │                       │                   │                  │
-   │                       │                   │     status=      │
-   │                       │                   │     deployed     │
-   │                       │                   │     finished_at= │
-   │                       │                   │     now()        │
-   │                       │                   │                  │
-   │                       │                   │                  │
-   │              ···15 minutes pass (OBSERVATION_WINDOW)···      │
-   │                       │                   │                  │
-   │                       │                   │     Detection    │
-   │                       │                   │     Agent 60s    │
-   │                       │                   │     loop finds   │
-   │                       │                   │     unassessed   │
-   │                       │                   │     deployment   │
-   │                       │                   │                  │
-   │                       │                   │     PromQL →     │
-   │                       │                   │     baseline vs  │
-   │                       │                   │     observation  │
-   │                       │                   │                  │
-   │                       │                   │     Health Score │
-   │                       │                   │     = 35 (failed)│
-   │                       │                   │                  │
-   │                       │                   │     Fire alert → │
-   │                       │                   │     Alertmanager │
-   │                       │                   │     → Slack      │
-   │                       │                   │                  │
-   │  Slack notification   │                   │                  │
-   │◀─────────────────────────────────────────────────────────────│
-   │  "⚠️ Deployment abc12 │                   │                  │
-   │   scored 35 (failed)" │                   │                  │
-```
+<p align="center">
+  <img alt="End-to-End: Code Push to Alert" src="https://github.com/user-attachments/assets/7af187f1-260b-4c05-92ed-ad8dd588790f" />
+</p>
 
 ## Webhook Processing Flow
 
