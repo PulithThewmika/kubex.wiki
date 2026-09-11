@@ -7,39 +7,9 @@ The MCP server exposes KubeX's data through the Model Context Protocol for natur
 
 ## Architecture
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                     MCP Clients                                   │
-│                                                                   │
-│  Claude Desktop ──┐                                               │
-│  claude.ai ───────┼──── External MCP Connector ──▶ Ingest /mcp   │
-│  ChatGPT ─────────┘    (API key auth)              (passthrough)  │
-│                                    │                              │
-│                     swaps API key for                             │
-│                     MCP_INTERNAL_TOKEN + X-Org-Id                │
-│                                    │                              │
-│  Ingest Chat ──────────────────────┼──────────────────────────┐  │
-│  (internal, already has token)     │                          │  │
-│                                    ▼                          │  │
-│                         ┌──────────────────┐                  │  │
-│                         │   MCP Server     │                  │  │
-│                         │   :3001/mcp      │                  │  │
-│                         │                  │                  │  │
-│                         │  Auth: Bearer    │                  │  │
-│                         │  MCP_INTERNAL_   │                  │  │
-│                         │  TOKEN           │                  │  │
-│                         │  + X-Org-Id      │                  │  │
-│                         └────────┬─────────┘                  │  │
-│                                  │                            │  │
-│         ┌────────────────────────┼────────────────┐           │  │
-│         ▼                        ▼                ▼           │  │
-│  ┌──────────────┐     ┌──────────────┐  ┌──────────────┐     │  │
-│  │  Postgres    │     │  Prometheus  │  │    Loki      │     │  │
-│  │  (Supabase)  │     │  (via relay) │  │  (direct or  │     │  │
-│  └──────────────┘     └──────────────┘  │   via relay) │     │  │
-│                                          └──────────────┘     │  │
-└──────────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img alt="MCP Server Architecture" src="https://github.com/user-attachments/assets/62babf63-f36d-4630-b191-7edcb1e836d6" />
+</p>
 
 ## Available Tools
 
